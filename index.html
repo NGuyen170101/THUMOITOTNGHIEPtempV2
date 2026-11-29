@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ╔═══════════════════════════════════════════════════════════════════════════╗
-  ║  METRO LINE 2027 — CIRCLED CHIP ZONE · LIVE COACH WINDOW (60FPS GPU)      ║
+  ║  METRO LINE 2027 — TOP CHIP TARGET · LIVE COACH WINDOW (60FPS GPU)        ║
   ╚═══════════════════════════════════════════════════════════════════════════╝
   1) Sửa thông tin, ngày giờ, địa điểm, ảnh, nhạc và Google Sheet trong CONFIG.
   2) Tệp ảnh đặt cùng thư mục với index.html (viết đúng chữ thường trên GitHub Pages):
@@ -70,7 +70,7 @@ a{color:inherit;text-decoration:none}
     radial-gradient(ellipse 95% 45% at 50% 0%,rgba(255,255,255,.78),transparent 72%)}
 
 /* =====================================================================
-   0. BÌA SẢNH — VÙNG CHẠM CHIP ĐÚNG CHỖ KHOANH + CỬA 3D
+   0. BÌA SẢNH — VÙNG CHẠM CHIP Ở TRÊN, THẺ Ở DƯỚI + CỬA 3D
    ===================================================================== */
 .gate-stage{
   position:fixed;inset:0;z-index:260;overflow:hidden;touch-action:none;overscroll-behavior:none;
@@ -118,25 +118,23 @@ a{color:inherit;text-decoration:none}
 .rl-pill.dest{background:rgba(0,82,204,.34);border:1px solid rgba(96,165,250,.45)}
 .rl-pill.dest b{color:#fde68a}
 
-/* Khoang quét: vùng chạm chip nằm ở giữa khung, thẻ giữ nguyên ở dưới */
 .scanner-bay{
   position:relative;flex:1;min-height:0;border-radius:24px;overflow:hidden;
   background:#132236;border:2.5px solid #fff;box-shadow:0 16px 36px rgba(16,24,40,.16);
-  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:26px 14px 14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 14px 14px;
   touch-action:none;user-select:none;-webkit-user-select:none;
 }
 .bay-scenery{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:brightness(.82) saturate(1.06);pointer-events:none}
-.bay-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,22,38,.42) 0%,rgba(12,22,38,.18) 52%,rgba(12,22,38,.86) 100%)}
+.bay-veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,22,38,.48) 0%,rgba(12,22,38,.18) 50%,rgba(12,22,38,.86) 100%)}
 
-/* Vùng chạm chip đặt ngay vùng giữa khung */
 .reader-target{
-  position:relative;z-index:4;margin-top:8px;width:min(100%,256px);padding:10px 14px;border-radius:20px;
-  background:rgba(15,23,42,.74);border:1.5px dashed rgba(253,224,71,.85);
+  position:relative;z-index:4;margin-top:4px;width:min(100%,264px);padding:10px 14px;border-radius:18px;
+  background:rgba(15,23,42,.78);border:1.5px dashed rgba(147,197,253,.82);
   backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;gap:10px;
   color:#fff;transition:border-color .16s,background .16s,transform .18s var(--spring);
 }
-.reader-target.near{border-style:solid;border-color:#fde047;background:rgba(0,82,204,.74);transform:scale(1.05)}
-.gate-stage.scanning .reader-target{border-style:solid;border-color:#fde047;background:rgba(0,82,204,.84)}
+.reader-target.near{border-style:solid;border-color:#60a5fa;background:rgba(0,82,204,.74);transform:scale(1.04)}
+.gate-stage.scanning .reader-target{border-style:solid;border-color:#60a5fa;background:rgba(0,82,204,.84)}
 .gate-stage.verified .reader-target{border-style:solid;border-color:#34d399;background:rgba(5,150,105,.86)}
 
 .radar-circle{
@@ -144,11 +142,17 @@ a{color:inherit;text-decoration:none}
   background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.42);display:grid;place-items:center;
 }
 .radar-circle::before{
-  content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(253,224,71,.72);
+  content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(96,165,250,.65);
   animation:radarPing 1.9s ease-out infinite;pointer-events:none;
 }
 @keyframes radarPing{0%{transform:scale(.9);opacity:.85}100%{transform:scale(1.34);opacity:0}}
-.scan-readout{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#fef08a;text-align:left}
+.scan-readout{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;color:#dbeafe;text-align:left}
+
+.sig-meter{
+  position:relative;z-index:4;width:min(100%,220px);height:5px;border-radius:999px;
+  background:rgba(255,255,255,.22);overflow:hidden;
+}
+.sig-bar{height:100%;width:0;background:#34d399;transition:width .08s linear}
 
 .laser-bar{
   position:absolute;left:16px;right:16px;height:3px;border-radius:99px;
@@ -156,9 +160,8 @@ a{color:inherit;text-decoration:none}
   box-shadow:0 0 14px #34d399;opacity:0;pointer-events:none;z-index:7;
 }
 .gate-stage.scanning .laser-bar{opacity:1;animation:laserPass .75s ease-in-out infinite alternate}
-@keyframes laserPass{0%{top:24%}100%{top:84%}}
+@keyframes laserPass{0%{top:18%}100%{top:82%}}
 
-/* Thẻ IC Card giữ nguyên vị trí ở dưới */
 .real-ic-card{
   position:relative;z-index:6;width:min(100%,292px);aspect-ratio:1.64/1;
   border-radius:16px;padding:12px 15px;color:#fff;
@@ -204,7 +207,7 @@ a{color:inherit;text-decoration:none}
 .tb-btn.on{background:var(--metro);border-color:var(--metro);color:#fff}
 
 /* =====================================================================
-   Ý TƯỞNG BÊN TRONG MỚI: CỬA SỔ TOA TÀU CHẠY NGANG + SƠ ĐỒ TUYẾN + VÉ
+   NỘI DUNG BÊN TRONG: CỬA SỔ TOA TÀU CHẠY NGANG + SƠ ĐỒ TUYẾN + VÉ
    ===================================================================== */
 main{width:100%;perspective:1200px}
 .wrap{width:min(100%,464px);margin:0 auto;padding:0 16px}
@@ -222,7 +225,6 @@ body.boarded .cabin-enter{transform:none;opacity:1}
 .sec-kicker i{width:7px;height:7px;border-radius:2px;background:var(--metro);transform:rotate(45deg)}
 .sec-title{font-family:var(--disp);font-size:clamp(26px,7.5vw,33px);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-top:6px}
 
-/* 1. Cửa sổ toa tàu chạy ngang lồng bg.jpg & portrait.jpg */
 .hero-sec{padding:14px 0 14px}
 .live-coach-box{
   background:var(--surface);border:1.5px solid var(--line-hi);border-radius:24px;padding:14px;
@@ -238,7 +240,6 @@ body.boarded .cabin-enter{transform:none;opacity:1}
   position:relative;width:100%;aspect-ratio:4/4.35;max-height:46svh;border-radius:18px;overflow:hidden;
   background:#162436;border:1.5px solid var(--line);
 }
-/* Lớp cảnh bg.jpg trượt ngang 60fps như tàu đang chạy */
 .pan-bg{
   position:absolute;inset:0;width:200%;height:100%;object-fit:cover;opacity:.42;
   will-change:transform;animation:trainPan var(--pan-dur,18s) linear infinite;pointer-events:none;
@@ -246,12 +247,8 @@ body.boarded .cabin-enter{transform:none;opacity:1}
 .live-coach-box.paused .pan-bg{animation-play-state:paused}
 @keyframes trainPan{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
 
-.pan-portrait{
-  position:relative;z-index:2;width:100%;height:100%;object-fit:cover;object-position:center 18%;
-  display:block;mix-blend-mode:normal;
-}
-.pan-scrim{position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:linear-gradient(180deg,rgba(15,23,42,.22) 0%,transparent 35%,rgba(15,23,42,.85) 100%)}
+.pan-portrait{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+.pan-scrim{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(15,23,42,.22) 0%,transparent 35%,rgba(15,23,42,.85) 100%)}
 
 .pan-caption{position:absolute;left:14px;right:14px;bottom:14px;z-index:4;color:#fff}
 .pan-caption small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.13em;color:#93c5fd;text-transform:uppercase}
@@ -266,7 +263,6 @@ body.boarded .cabin-enter{transform:none;opacity:1}
 .ts-item strong{display:block;font-size:13.5px;font-weight:800;color:var(--ink);margin-top:2px}
 .ts-item span{display:block;font-size:11px;color:var(--ink-2);margin-top:1px}
 
-/* 2. Sơ đồ tuyến 4 nhà ga kéo tàu */
 .route-card{margin-top:10px;background:var(--surface);border:1.5px solid var(--line-hi);border-radius:22px;padding:15px;box-shadow:0 12px 28px rgba(16,24,40,.06)}
 .rail-slider{position:relative;padding:26px 10px 8px;touch-action:none;user-select:none;-webkit-user-select:none}
 .rail-track{position:relative;height:6px;border-radius:999px;background:var(--subtle)}
@@ -295,7 +291,6 @@ body.boarded .cabin-enter{transform:none;opacity:1}
 .sf-body h3{font-family:var(--disp);font-size:18.5px;font-weight:800;letter-spacing:-.02em}
 .sf-body p{font-size:13px;color:var(--ink-2);margin-top:3px}
 
-/* 3. Đếm ngược, Lối ra & Lời cảm ơn */
 .cd-bar{margin-top:10px;background:var(--ink);color:#fff;border-radius:18px;padding:12px 10px;display:grid;grid-template-columns:repeat(4,1fr)}
 .cd-cell{text-align:center}
 .cd-cell+.cd-cell{border-left:1px solid rgba(255,255,255,.12)}
@@ -316,7 +311,6 @@ body.boarded .cabin-enter{transform:none;opacity:1}
 .tk-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
 .tk-txt{margin-top:10px;font-size:13.5px;color:var(--ink-2);line-height:1.6;min-height:58px}
 
-/* 4. Thẻ lên tàu bấm lỗ chặng, chọn khoang/ghế & xác nhận */
 .pass-card{margin-top:10px;border-radius:20px;overflow:hidden;background:var(--surface-solid);border:2px solid var(--ink);box-shadow:0 14px 32px rgba(16,24,40,.08);position:relative}
 .pc-top{background:var(--ink);color:#fff;padding:10px 15px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em}
 .pc-top span{color:#60a5fa}
@@ -405,7 +399,7 @@ footer.end-foot{padding:24px 16px max(38px,env(safe-area-inset-bottom));text-ali
 <div class="bg-layer" aria-hidden="true"><div id="bgPhoto" class="bg-photo"></div></div>
 <audio id="bgm" loop preload="none"></audio>
 
-<!-- ============ 0. BÌA SẢNH — VÙNG CHẠM CHIP ĐÚNG CHỖ KHOANH + CỬA 3D ============ -->
+<!-- ============ 0. BÌA SẢNH — VÙNG CHẠM CHIP Ở TRÊN, THẺ Ở DƯỚI + CỬA 3D ============ -->
 <div id="gateStage" class="gate-stage" role="dialog" aria-label="Kéo thẻ đưa chip lên vùng chạm để mở cửa tàu 3D">
   <div class="door-3d l" aria-hidden="true"></div>
   <div class="door-3d r" aria-hidden="true"></div>
@@ -432,7 +426,7 @@ footer.end-foot{padding:24px 16px max(38px,env(safe-area-inset-bottom));text-ali
       <div class="bay-veil" aria-hidden="true"></div>
       <div class="laser-bar" aria-hidden="true"></div>
 
-      <!-- Vùng chạm chip đặt ngay vùng giữa khung -->
+      <!-- Vùng chạm chip đặt ở trên -->
       <div id="readerTarget" class="reader-target">
         <div class="radar-circle" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -445,7 +439,9 @@ footer.end-foot{padding:24px 16px max(38px,env(safe-area-inset-bottom));text-ali
         <div id="scanReadout" class="scan-readout">ĐƯA CHIP LÊN ĐÂY QUÉT ↑</div>
       </div>
 
-      <!-- Thẻ IC Card giữ nguyên vị trí ở dưới -->
+      <div class="sig-meter" aria-hidden="true"><div id="sigBar" class="sig-bar"></div></div>
+
+      <!-- Thẻ IC Card giữ nguyên ở dưới -->
       <div id="realIcCard" class="real-ic-card" aria-label="Kéo thẻ này lên vùng chạm chip">
         <div class="ric-top">
           <div class="gold-chip" aria-hidden="true"></div>
@@ -596,7 +592,7 @@ footer.end-foot{padding:24px 16px max(38px,env(safe-area-inset-bottom));text-ali
       <div class="thanks-box rv">
         <span class="f-lbl" style="margin:0">Phát thanh tri ân</span>
         <div id="tkBar" class="tk-tabs" role="group"></div>
-        <p id="tkCopy" class="tk-txt"></p>
+        <p id="tkTxt" class="tk-txt"></p>
       </div>
     </div>
   </section>
@@ -774,7 +770,7 @@ const CONFIG = {
 const $ = id => document.getElementById(id);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const setTxt = (id, v) => { const e = $(id); if (e) e.textContent = v; };
-const NS = 'METRO27_COACH_PAN_';
+const NS = 'METRO27_RESTORED_';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(NS + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(NS + k, JSON.stringify(v)); } catch {} }
@@ -876,7 +872,7 @@ if ($('aClose')) $('aClose').onclick = () => { $('admin').hidden = true; renderG
 
 function send(data) {
   if (!CONFIG.wishEndpoint) return;
-  const body = JSON.stringify({ token: CONFIG.token, guest: guestParam || '(không tên)', proj: 'METRO27_COACH_PAN', serial: passSerial, ...data });
+  const body = JSON.stringify({ token: CONFIG.token, guest: guestParam || '(không tên)', proj: 'METRO27_RESTORED', serial: passSerial, ...data });
   try { fetch(CONFIG.wishEndpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).catch(() => {}); } catch {}
 }
 
@@ -1001,9 +997,9 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* =====================================================================
-   0. KÉO THẺ LÊN VÙNG CHẠM CHIP ĐÚNG CHỖ KHOANH + CỬA 3D
+   0. KÉO THẺ LÊN VÙNG CHẠM CHIP Ở TRÊN + CỬA 3D
    ===================================================================== */
-const gateStage = $('gateStage'), realIcCard = $('realIcCard'), readerTarget = $('readerTarget');
+const gateStage = $('gateStage'), realIcCard = $('realIcCard'), readerTarget = $('readerTarget'), sigBar = $('sigBar');
 let scanRunning = false;
 
 function enterCabin3D(instant) {
@@ -1022,13 +1018,13 @@ function enterCabin3D(instant) {
 
   if (instant) { reveal(); return; }
 
-  /* Hít thẻ khớp vào tâm vùng chạm chip khoanh vàng */
+  if (sigBar) sigBar.style.width = '100%';
   if (realIcCard && readerTarget) {
     const cr = realIcCard.getBoundingClientRect();
     const tr = readerTarget.getBoundingClientRect();
-    const dy = (tr.top + tr.height / 2) - (cr.top + cr.height / 2);
+    const dy = (tr.bottom + 8) - cr.top;
     realIcCard.style.transition = 'transform .24s var(--spring)';
-    realIcCard.style.transform = `translate3d(0,${dy.toFixed(1)}px,0) scale(1.02)`;
+    realIcCard.style.transform = `translate3d(0,${dy.toFixed(1)}px,0) scale(1.01)`;
   }
 
   if (gateStage) gateStage.classList.add('scanning');
@@ -1050,11 +1046,15 @@ function enterCabin3D(instant) {
 if (realIcCard && readerTarget) {
   let cDrag = false, sx = 0, sy = 0, curDx = 0, curDy = 0;
 
-  const checkHit = () => {
+  const evalProximity = () => {
     const cr = realIcCard.getBoundingClientRect();
     const tr = readerTarget.getBoundingClientRect();
-    const dist = Math.hypot((cr.left + cr.width * 0.5) - (tr.left + tr.width * 0.5), (cr.top + cr.height * 0.35) - (tr.top + tr.height * 0.5));
-    return { near: dist < 115, hit: dist < 74 };
+    const gap = Math.max(0, cr.top - tr.bottom);
+    const pct = Math.max(0, Math.min(100, Math.round((1 - gap / 170) * 100)));
+    if (sigBar) sigBar.style.width = pct + '%';
+    const near = cr.top <= tr.bottom + 24;
+    const hit = cr.top <= tr.bottom - 2;
+    return { near, hit };
   };
 
   realIcCard.addEventListener('pointerdown', e => {
@@ -1068,22 +1068,12 @@ if (realIcCard && readerTarget) {
 
   realIcCard.addEventListener('pointermove', e => {
     if (!cDrag || scanRunning) return;
-    curDx = Math.max(-75, Math.min(75, e.clientX - sx));
-    curDy = Math.max(-260, Math.min(36, e.clientY - sy));
-    const st = checkHit();
+    curDx = Math.max(-70, Math.min(70, e.clientX - sx));
+    curDy = Math.max(-290, Math.min(30, e.clientY - sy));
+    realIcCard.style.transform = `translate3d(${curDx.toFixed(1)}px,${curDy.toFixed(1)}px,0)`;
+
+    const st = evalProximity();
     readerTarget.classList.toggle('near', st.near);
-
-    /* Hút từ tính nhẹ khi thẻ tiến sát vùng khoanh */
-    if (st.near) {
-      const cr = realIcCard.getBoundingClientRect();
-      const tr = readerTarget.getBoundingClientRect();
-      const pullX = ((tr.left + tr.width * 0.5) - (cr.left + cr.width * 0.5)) * 0.22;
-      const pullY = ((tr.top + tr.height * 0.5) - (cr.top + cr.height * 0.35)) * 0.22;
-      realIcCard.style.transform = `translate3d(${(curDx + pullX).toFixed(1)}px,${(curDy + pullY).toFixed(1)}px,0) scale(1.02)`;
-    } else {
-      realIcCard.style.transform = `translate3d(${curDx.toFixed(1)}px,${curDy.toFixed(1)}px,0)`;
-    }
-
     if (st.hit) {
       cDrag = false;
       enterCabin3D(false);
@@ -1093,15 +1083,16 @@ if (realIcCard && readerTarget) {
   const endCardDrag = () => {
     if (!cDrag || scanRunning) return;
     cDrag = false;
-    const st = checkHit();
+    const st = evalProximity();
     readerTarget.classList.remove('near');
     if (st.near) {
       enterCabin3D(false);
     } else {
       curDx = 0; curDy = 0;
+      if (sigBar) sigBar.style.width = '0%';
       realIcCard.style.transition = 'transform .34s var(--spring)';
       realIcCard.style.transform = 'translate3d(0,0,0)';
-      toast('Kéo thẻ đưa chip lên vùng quét ở giữa nhé');
+      toast('Kéo thẻ lên chạm đầu đọc chip ở phía trên nhé');
     }
   };
 
@@ -1124,12 +1115,8 @@ $$('#speedPills .spd-btn').forEach(btn => {
     $$('#speedPills .spd-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
     const box = $('liveCoachBox');
     if (!box) return;
-    if (btn.dataset.spd === 'pause') {
-      box.classList.add('paused');
-    } else {
-      box.classList.remove('paused');
-      box.style.setProperty('--pan-dur', btn.dataset.spd);
-    }
+    if (btn.dataset.spd === 'pause') box.classList.add('paused');
+    else { box.classList.remove('paused'); box.style.setProperty('--pan-dur', btn.dataset.spd); }
     sfx.tap(660);
   };
 });
